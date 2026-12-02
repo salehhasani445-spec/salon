@@ -1,112 +1,138 @@
-* { box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazir', Tahoma, sans-serif;
+}
 
 body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: linear-gradient(135deg, #fdf2f8, #eef2ff);
-  color: #333;
-  min-height: 100vh;
-  padding: 20px;
+    background-color: #fdf2f8; /* همون پس‌زمینه صورتی ملایم */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-.container {
-  max-width: 700px;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  padding: 25px;
+.booking-wrapper {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
 }
 
-h1 {
-  text-align: center;
-  color: #be185d;
-  margin-bottom: 5px;
+/* دکمه بازگشت */
+.back-btn {
+    display: inline-block;
+    color: #d81b60;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+.back-btn:hover {
+    color: #ad1457;
 }
 
-.subtitle {
-  text-align: center;
-  color: #777;
-  margin-bottom: 25px;
-  font-size: 14px;
+/* باکس اصلی فرم */
+.booking-container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1);
 }
 
-label {
-  display: block;
-  margin: 12px 0 6px;
-  font-weight: bold;
-  font-size: 14px;
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.booking-header h1 {
+    color: #d81b60;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+.booking-header p {
+    color: #777;
+    font-size: 14px;
 }
 
-input, select, button {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  font-family: inherit;
-  font-size: 14px;
+/* فیلدهای فرم */
+.input-group {
+    margin-bottom: 20px;
 }
 
-input:focus, select:focus {
-  outline: none;
-  border-color: #db2777;
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
 }
 
-button {
-  background: #db2777;
-  color: white;
-  border: none;
-  cursor: pointer;
-  margin-top: 18px;
-  font-weight: bold;
-  transition: 0.2s;
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    background-color: #fafafa;
+    transition: 0.3s;
+    outline: none;
 }
 
-button:hover { background: #be185d; }
+.input-group input:focus, 
+.input-group select:focus {
+    border-color: #d81b60;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.1);
+}
 
+/* دکمه ثبت */
+.btn-submit {
+    width: 100%;
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+.btn-submit:hover {
+    background: #ad1457;
+    transform: translateY(-2px);
+}
+
+/* پیام‌ها (موفقیت یا خطا) */
 .message {
-  margin-top: 15px;
-  padding: 12px;
-  border-radius: 10px;
-  display: none;
-  font-size: 14px;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+.success {
+    background: #dcfce7;
+    color: #166534;
+    display: block;
+}
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    display: block;
 }
 
-.success { background: #dcfce7; color: #166534; display: block; }
-.error { background: #fee2e2; color: #991b1b; display: block; }
-
-h2 {
-  margin-top: 30px;
-  font-size: 18px;
-  color: #be185d;
-  border-bottom: 2px solid #fce7f3;
-  padding-bottom: 10px;
-}
-
-.booking-item {
-  background: #fdf2f8;
-  border-right: 4px solid #db2777;
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  font-size: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.booking-item button {
-  width: auto;
-  margin: 0;
-  padding: 8px 12px;
-  background: #ef4444;
-  font-size: 12px;
-}
-
-.empty {
-  text-align: center;
-  color: #999;
-  font-size: 14px;
-  padding: 15px;
+/* رنگ کردن ساعت‌هایی که رزرو شدن */
+select option:disabled {
+    color: #ef4444;
+    background-color: #fee2e2;
+    font-weight: bold;
 }
