@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazir', Tahoma, sans-serif;
+}
+
+body {
+    background-color: #fbfbfb;
+    color: #333;
+}
+
+/* ====== منوی بالا ====== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-text h2 {
+    color: #d81b60;
+    font-size: 22px;
+}
+.logo-text span {
+    font-size: 11px;
+    color: #888;
+}
+nav {
+    display: flex;
+    gap: 30px;
+}
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    font-size: 15px;
+    transition: 0.3s;
+}
+nav a:hover, nav a.active {
+    color: #d81b60;
+    border-bottom: 2px solid #d81b60;
+    padding-bottom: 5px;
+}
+.btn-login {
+    background: #d81b60;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-login:hover { background: #ad1457; }
+
+/* ====== بخش هدر (عکس مژه) ====== */
+.hero {
+    position: relative;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background: url('https://images.unsplash.com/photo-1512496218672-616c65c2d60b?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to left, rgba(255,255,255,0.9) 20%, rgba(255,255,255,0.4) 80%, transparent);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+}
+.hero-content h1 {
+    font-size: 36px;
+    color: #222;
+    margin-bottom: 15px;
+}
+.hero-content p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+}
+
+/* ====== باکس شناور رزرو ====== */
+.booking-box {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    display: flex;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    width: 80%;
+    max-width: 900px;
+    z-index: 10;
+    gap: 15px;
+}
+.input-group {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+}
+.input-group span {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+.input-group input, .input-group select {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+.btn-main {
+    background: #d81b60;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 40px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-main:hover { background: #ad1457; }
+
+/* ====== بخش خدمات ====== */
+.services {
+    padding: 100px 5% 50px;
+    text-align: center;
+}
+.services h2 {
+    font-size: 24px;
+    color: #222;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+.services h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: #d81b60;
+    border-radius: 2px;
+}
+.services-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    width: 220px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    overflow: hidden;
+    transition: 0.3s;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.service-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    }
+.service-card h3 {
+    font-size: 16px;
+    margin: 15px 0;
+    color: #333;
+}
+.btn-card {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 25px;
+    border: 1px solid #d81b60;
+    color: #d81b60;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-card:hover {
+    background: #d81b60;
+    color: #fff;
+}
+
+/* ====== فوتر ====== */
+footer {
+    background: #fdf2f8;
+    padding: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #fce4ec;
+    margin-top: 40px;
+}
+.footer-item {
+    color: #d81b60;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ====== ریسپانسیو برای موبایل ====== */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; padding: 15px; }
+    nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .hero { height: 350px; }
+    .hero-content h1 { font-size: 24px; }
+    .booking-box { flex-direction: column; bottom: -100px; width: 90%; }
+    .btn-main { padding: 15px; }
+    .services { padding-top: 130px; }
+    footer { flex-direction: column; gap: 15px; }
+}
