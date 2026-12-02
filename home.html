@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زیبایی نو | رزرو آنلاین سالن زیبایی</title>
+    <link rel="stylesheet" href="Ianding.css">
+    <!-- فونت زیبای وزیر -->
+    <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- منوی بالا -->
+    <header>
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3427/3427976.png" alt="لوگو" width="30">
+            <div class="logo-text">
+                <h2>زیبایی نو</h2>
+                <span>زیبایی، حق شماست...</span>
+            </div>
+        </div>
+        <nav>
+            <a href="#" class="active">خانه</a>
+            <a href="#services">خدمات ما</a>
+            <a href="booking.html">رزرو نوبت</a>
+            <a href="#">درباره ما</a>
+            <a href="#">تماس با ما</a>
+        </nav>
+        <a href="booking.html" class="btn-login">👤 ورود / ثبت نام</a>
+    </header>
+
+    <!-- بخش اصلی (هدر با عکس مژه) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>زیبایی را حرفه‌ای تجربه کنید...</h1>
+            <p>با رزرو نوبت آنلاین، در کوتاه‌ترین زمان از خدمات زیبایی ما بهره‌مند شوید.</p>
+        </div>
+        
+        <!-- باکس شناور رزرو -->
+        <div class="booking-box">
+            <div class="input-group">
+                <span>انتخاب خدمت</span>
+                <select id="heroService">
+                    <option value="">خدمت را انتخاب کنید</option>
+                    <option value="کاشت مژه">کاشت مژه</option>
+                    <option value="کاشت ناخن">کاشت ناخن</option>
+                    <option value="پاکسازی پوست">پاکسازی پوست</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <span>انتخاب تاریخ</span>
+                <input type="text" id="heroDate" placeholder="مثلاً ۱۴۰۳/۰۹/۱۲">
+            </div>
+            <button class="btn-main" onclick="goToBooking()">رزرو نوبت</button>
+        </div>
+    </section>
+
+    <!-- بخش خدمات -->
+    <section class="services" id="services">
+        <h2>خدمات محبوب ما</h2>
+        <div class="services-grid">
+            <!-- کارت ۱ -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=400&q=80" alt="فر مو">
+                <h3>فر مو و حالت‌دهی</h3>
+                <a href="booking.html?service=فر مو" class="btn-card">رزرو نوبت ←</a>
+            </div>
+            <!-- کارت ۲ -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=80" alt="کاشت ناخن">
+                <h3>کاشت ناخن</h3>
+                <a href="booking.html?service=کاشت ناخن" class="btn-card">رزرو نوبت ←</a>
+            </div>
+            <!-- کارت ۳ -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1512496218672-616c65c2d60b?auto=format&fit=crop&w=400&q=80" alt="اکستنشن مژه">
+                <h3>اکستنشن مژه</h3>
+                <a href="booking.html?service=کاشت مژه" class="btn-card">رزرو نوبت ←</a>
+            </div>
+            <!-- کارت ۴ -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80" alt="پاکسازی پوست">
+                <h3>پاکسازی پوست</h3>
+                <a href="booking.html?service=پاکسازی پوست" class="btn-card">رزرو نوبت ←</a>
+            </div>
+            <!-- کارت ۵ -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=400&q=80" alt="رنگ مو">
+                <h3>رنگ و مش مو</h3>
+                <a href="booking.html?service=رنگ مو" class="btn-card">رزرو نوبت ←</a>
+            </div>
+        </div>
+    </section>
+    <!-- نوار پایین (فوتر) -->
+    <footer>
+        <div class="footer-item">🛡️ تضمین کیفیت خدمات</div>
+        <div class="footer-item">📅 رزرو سریع و آسان</div>
+        <div class="footer-item">🎧 مشاوره تخصصی رایگان</div>
+    </footer>
+
+    <script>
+        // تابع برای انتقال اطلاعات باکس بالای صفحه به فرم رزرو
+        function goToBooking() {
+            const service = document.getElementById('heroService').value;
+            const date = document.getElementById('heroDate').value;
+            let url = 'booking.html?';
+            if(service) url += 'service=' + encodeURIComponent(service) + '&';
+            if(date) url += 'date=' + encodeURIComponent(date);
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>
